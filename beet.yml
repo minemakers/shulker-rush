@@ -5,11 +5,4 @@ data_pack:
 require:
   - beet_pack
 
-meta:
-  forceload:
-    - "4976 -32 5024 32"
-    - "944 -16 1072 64"
-    - "1996 -72 2080 72"
-    - "2896 -88 3088 104"
-
 output: build

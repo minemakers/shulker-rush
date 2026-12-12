@@ -1,7 +1,7 @@
 import json
 import urllib.request
 
-from beet import Context, Function, FunctionTag  # ty: ignore[import-not-found]
+from beet import Context  # ty: ignore[import-not-found]
 from beet.contrib.autosave import Autosave  # ty: ignore[import-not-found]
 
 TEST_FOLDERS = {"test", "test_environment", "test_instance"}
@@ -18,7 +18,6 @@ def beet_default(ctx: Context):
     if any(
         file_type.__name__ == "TestFunction" for file_type in ctx.data.extend_namespace
     ):
-        forceload(ctx)
         ctx.inject(Autosave).output_handlers.clear()
         return
 
@@ -30,18 +29,6 @@ def beet_default(ctx: Context):
         name for name in ctx.data.functions if name.split(":")[1].startswith("test/")
     ]:
         del ctx.data.functions[name]
-
-
-def forceload(ctx: Context) -> None:
-    areas = ctx.meta.get("forceload", [])
-    namespace = next(name for name in ctx.data if name != "minecraft")
-    function = f"{namespace}:test/forceload"
-    ctx.data[function] = Function([f"forceload add {area}" for area in areas])
-    load = ctx.data.function_tags.get("minecraft:load")
-    values = list(load.data["values"]) if load else []
-    ctx.data.function_tags["minecraft:load"] = FunctionTag(
-        {"values": [*values, function]}
-    )
 
 
 def pack_format(ctx: Context, version: str) -> int | tuple[int, int]:

@@ -1,2 +1,4 @@
+world = "world"
+
 [coverage]
 minimum = 95

@@ -14,17 +14,17 @@ await entity @a[name=builder,gamemode=adventure,team=sr.yellow]
 assert score $status sr.var matches 2
 await delay 70
 loot replace entity builder weapon.mainhand loot sr:block/oak_planks
-tp builder 964.5 242 28.5
+tp builder 962.5 242 29.5
 await delay 2
-dummy builder use block 967 241 30
-await block 967 242 30 minecraft:oak_planks
-await entity @e[type=minecraft:marker,tag=sr.useable_blocks,x=967,y=242,z=30,distance=..10]
+dummy builder use block 963 241 30
+await block 963 242 30 minecraft:oak_planks
+await entity @e[type=minecraft:marker,tag=sr.useable_blocks,x=963,y=242,z=30,distance=..10]
 loot replace entity builder weapon.mainhand loot sr:block/scaffolding
-dummy builder use block 967 242 30
-await block 967 243 30 minecraft:scaffolding
+dummy builder use block 963 242 30
+await block 963 243 30 minecraft:scaffolding
 summon minecraft:falling_block 961.5 246 30.5 {BlockState:"minecraft:scaffolding",Time:1}
 execute as builder at @s run function sr:event/place_scaffolding
 await not entity @e[type=minecraft:falling_block,x=961,y=244,z=30,distance=..8]
-setblock 967 243 30 minecraft:air
-setblock 967 242 30 minecraft:air
+setblock 963 243 30 minecraft:air
+setblock 963 242 30 minecraft:air
 dummy builder leave

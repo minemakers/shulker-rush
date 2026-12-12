@@ -93,7 +93,9 @@ def upgrade(version: str, world: Path, work: Path) -> Path:
     env = dict(os.environ)
     if shutil.which("faketime"):
         # Only the wall clock is faked: the JVM needs a real monotonic clock to keep ticking.
-        command = ["faketime", FAKE_CLOCK, *command]
+        # -f hands the "@date" form (start there, then keep ticking) to libfaketime: plain
+        # arguments go through `date -d`, which does not accept it.
+        command = ["faketime", "-f", FAKE_CLOCK, *command]
         env.update(TZ="UTC", FAKETIME_DONT_FAKE_MONOTONIC="1")
     else:
         print(
