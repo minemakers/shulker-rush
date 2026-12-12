@@ -126,15 +126,15 @@ await delay 2
 item replace entity green_hero enderchest.0 with minecraft:raw_iron 5
 await data entity @e[type=minecraft:marker,tag=sr.upgrader,tag=sr.green,limit=1] data.chest[{id:"minecraft:raw_iron"}]
 await not entity @a[tag=sr.lock]
-# Moving the shulker.
+# Moving the shulker: picked up from the room's north end, put down beside its spot.
 loot replace entity green_hero weapon.mainhand loot sr:item/shulker_picker
-tp green_hero 3062.5 231 -0.5 0 20
+tp green_hero 3062.5 231 0.5 0 30
 await delay 2
 dummy green_hero use
 await items entity green_hero weapon.mainhand minecraft:lime_shulker_box
 await not entity @e[type=minecraft:shulker,team=sr.green]
-dummy green_hero use block 3064 230 2
-await entity @e[type=minecraft:shulker,team=sr.green,x=3064,y=231,z=2,distance=..2]
+dummy green_hero use block 3063 230 3
+await entity @e[type=minecraft:shulker,team=sr.green,x=3063,y=231,z=3,distance=..2]
 assert score @e[type=minecraft:shulker,team=sr.green,limit=1] sr.shulker_health matches 7
 assert score @e[type=minecraft:shulker,team=sr.green,limit=1] sr.shulker_level matches 3
 # Its shulker can be destroyed, which the whole server is told.
